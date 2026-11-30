@@ -63,12 +63,17 @@
   .hissan-grid.xwide table { font-size: 16pt; }
   .hissan-grid.xwide td { width: 7.6mm; height: 8.5mm; }
   .hissan-grid.xwide .result td { height: 9.5mm; }
+  .sheet { position: relative; }
+  .one-print { position: absolute; top: 10px; right: 12px; font-size: 12.5px; font-weight: 700; padding: 6px 13px; border-radius: 999px; border: 2px solid #2f6da3; background: #fff; color: #2f6da3; cursor: pointer; }
   @page { size: A4 portrait; margin: 0; }
   @media print {
     body { background: #fff; }
     .toolbar { display: none; }
     .sheet { margin: 0; box-shadow: none; page-break-after: always; width: 210mm; height: 297mm; }
     .sheet:last-child { page-break-after: auto; }
+    .one-print { display: none; }
+    body.print-one .sheet { display: none; }
+    body.print-one .sheet.selected { display: flex; }
   }
 </style>
 </head>
@@ -80,7 +85,8 @@
 </div>
 
 <!-- ステップ1 -->
-<section class="sheet">
+<section class="sheet" id="step1">
+  <button class="one-print" type="button">この1枚だけ印刷</button>
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 1</div>
@@ -136,7 +142,8 @@
 </section>
 
 <!-- ステップ2 -->
-<section class="sheet">
+<section class="sheet" id="step2">
+  <button class="one-print" type="button">この1枚だけ印刷</button>
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 2</div>
@@ -192,7 +199,8 @@
 </section>
 
 <!-- ステップ3 -->
-<section class="sheet">
+<section class="sheet" id="step3">
+  <button class="one-print" type="button">この1枚だけ印刷</button>
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 3</div>
@@ -247,7 +255,8 @@
 </section>
 
 <!-- ステップ4 -->
-<section class="sheet">
+<section class="sheet" id="step4">
+  <button class="one-print" type="button">この1枚だけ印刷</button>
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 4</div>
@@ -301,7 +310,8 @@
 </section>
 
 <!-- ステップ5 -->
-<section class="sheet">
+<section class="sheet" id="step5">
+  <button class="one-print" type="button">この1枚だけ印刷</button>
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 5</div>
@@ -401,7 +411,8 @@
 </section>
 
 <!-- ステップ6 -->
-<section class="sheet">
+<section class="sheet" id="step6">
+  <button class="one-print" type="button">この1枚だけ印刷</button>
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 6</div>
@@ -502,7 +513,8 @@
 </section>
 
 <!-- ステップ7 -->
-<section class="sheet">
+<section class="sheet" id="step7">
+  <button class="one-print" type="button">この1枚だけ印刷</button>
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 7</div>
@@ -602,7 +614,8 @@
 </section>
 
 <!-- ステップ8 -->
-<section class="sheet">
+<section class="sheet" id="step8">
+  <button class="one-print" type="button">この1枚だけ印刷</button>
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 8</div>
@@ -702,7 +715,8 @@
 </section>
 
 <!-- ステップ9 -->
-<section class="sheet">
+<section class="sheet" id="step9">
+  <button class="one-print" type="button">この1枚だけ印刷</button>
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 9</div>
@@ -802,7 +816,8 @@
 </section>
 
 <!-- ステップ10 -->
-<section class="sheet">
+<section class="sheet" id="step10">
+  <button class="one-print" type="button">この1枚だけ印刷</button>
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 10</div>
@@ -897,6 +912,18 @@
 <script>
   document.getElementById('ansBtn').addEventListener('click', function () { document.body.classList.toggle('show-ans'); });
   document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+  document.querySelectorAll('.one-print').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.sheet').forEach(function (sh) { sh.classList.remove('selected'); });
+      btn.closest('.sheet').classList.add('selected');
+      document.body.classList.add('print-one');
+      window.print();
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    document.body.classList.remove('print-one');
+    document.querySelectorAll('.sheet').forEach(function (sh) { sh.classList.remove('selected'); });
+  });
 </script>
 </body>
 </html>
