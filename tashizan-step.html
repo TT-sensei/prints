@@ -14,7 +14,9 @@
   .sheet { width: 210mm; min-height: 297mm; background: #fff; margin: 14px auto; padding: 13mm 14mm 11mm; box-shadow: 0 2px 14px rgba(30,50,70,.18); display: flex; flex-direction: column; }
   .head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #2f6da3; padding-bottom: 6px; }
   .head .step { font-size: 11pt; font-weight: 700; color: #2f6da3; letter-spacing: .08em; }
-  .head h1 { font-size: 23pt; line-height: 1.4; }
+  .head h1 { font-size: 23pt; line-height: 1.4; white-space: nowrap; }
+  .head h1.long { font-size: 17.5pt; }
+  .head > div:first-child { flex: 1 1 auto; min-width: 0; }
   rt { font-size: 0.5em; color: #52616e; font-weight: 400; }
   .head .grade { font-size: 11pt; color: #52616e; text-align: right; }
   .name { display: flex; gap: 18px; margin-top: 8px; font-size: 12pt; }
@@ -147,7 +149,7 @@
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 2</div>
-      <h1>20までの たし<ruby>算<rt>ざん</rt></ruby>（くり<ruby>上<rt>あ</rt></ruby>がりなし）</h1>
+      <h1 class="long">20までの たし<ruby>算<rt>ざん</rt></ruby>（くり<ruby>上<rt>あ</rt></ruby>がりなし）</h1>
     </div>
     <div class="grade">1<ruby>年生<rt>ねんせい</rt></ruby><br><ruby>計算<rt>けいさん</rt></ruby> 12<ruby>問<rt>もん</rt></ruby> ＋ <ruby>文章題<rt>ぶんしょうだい</rt></ruby> 2<ruby>問<rt>もん</rt></ruby></div>
   </div>
@@ -260,7 +262,7 @@
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 4</div>
-      <h1>たし<ruby>算<rt>ざん</rt></ruby>の <ruby>仕上<rt>しあ</rt></ruby>げ（3つの<ruby>数<rt>かず</rt></ruby>・<ruby>何十<rt>なんじゅう</rt></ruby>）</h1>
+      <h1 class="long">たし<ruby>算<rt>ざん</rt></ruby>の <ruby>仕上<rt>しあ</rt></ruby>げ（3つの<ruby>数<rt>かず</rt></ruby>・<ruby>何十<rt>なんじゅう</rt></ruby>）</h1>
     </div>
     <div class="grade">1<ruby>年生<rt>ねんせい</rt></ruby><br><ruby>計算<rt>けいさん</rt></ruby> 10<ruby>問<rt>もん</rt></ruby> ＋ <ruby>文章題<rt>ぶんしょうだい</rt></ruby> 2<ruby>問<rt>もん</rt></ruby></div>
   </div>
@@ -315,7 +317,7 @@
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 5</div>
-      <h1>2けたの たし<ruby>算<rt>ざん</rt></ruby>（<ruby>筆算<rt>ひっさん</rt></ruby>の <ruby>入<rt>い</rt></ruby>り<ruby>口<rt>ぐち</rt></ruby>）</h1>
+      <h1 class="long">2けたの たし<ruby>算<rt>ざん</rt></ruby>（<ruby>筆算<rt>ひっさん</rt></ruby>の <ruby>入<rt>い</rt></ruby>り<ruby>口<rt>ぐち</rt></ruby>）</h1>
     </div>
     <div class="grade">2<ruby>年生<rt>ねんせい</rt></ruby><br><ruby>筆算<rt>ひっさん</rt></ruby> 8<ruby>問<rt>もん</rt></ruby> ＋ <ruby>文章題<rt>ぶんしょうだい</rt></ruby> 2<ruby>問<rt>もん</rt></ruby></div>
   </div>
@@ -416,7 +418,7 @@
   <div class="head">
     <div>
       <div class="step">たし<ruby>算<rt>ざん</rt></ruby>ステップ　ステップ 6</div>
-      <h1>2けた ＋ 2けた（くり<ruby>上<rt>あ</rt></ruby>がり 1<ruby>回<rt>かい</rt></ruby>）</h1>
+      <h1 class="long">2けた ＋ 2けた（くり<ruby>上<rt>あ</rt></ruby>がり 1<ruby>回<rt>かい</rt></ruby>）</h1>
     </div>
     <div class="grade">2<ruby>年生<rt>ねんせい</rt></ruby><br><ruby>筆算<rt>ひっさん</rt></ruby> 8<ruby>問<rt>もん</rt></ruby> ＋ <ruby>文章題<rt>ぶんしょうだい</rt></ruby> 2<ruby>問<rt>もん</rt></ruby></div>
   </div>
