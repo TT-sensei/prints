@@ -14,10 +14,13 @@
   .card:hover { border-color: #2f6da3; }
   .card .t { font-size: 20px; font-weight: 700; }
   .card .d { font-size: 14px; color: #52616e; margin-top: 4px; line-height: 1.6; }
+  .topnav { display: flex; gap: 8px; margin-bottom: 16px; }
+  .topnav button, .topnav a { font-family: inherit; font-size: 14px; font-weight: 700; padding: 7px 16px; border-radius: 999px; border: 2px solid #2f6da3; background: #fff; color: #2f6da3; cursor: pointer; text-decoration: none; }
 </style>
 </head>
 <body>
 <main>
+  <nav class="topnav"><button type="button" id="backBtn">← もどる</button><a href="https://tt-sensei.github.io/learning-portal/">ホーム（学びのポータル）</a></nav>
   <h1>TT-sensei プリント置き場</h1>
   <p class="lead">タブレットで練習したことを、紙で実践するためのプリントです。どのプリントにも「ポイント」と、ナビキャラの顔アップがちょこっと付いています。漢字には全部ふりがなが付いています。</p>
   <a class="card" href="tashizan-step.html">
@@ -45,5 +48,6 @@
     <div class="d">4年生のわり算の筆算です。何十・何百のわり算から入り、2けた÷1けた、3けた÷1けた（商に0がたつ問題入り）、2けたでわるわり算（仮の商）、まとめの5枚。筆算の形で出題し、答え表示で商とあまりが確認できます。</div>
   </a>
 </main>
+<script>document.getElementById('backBtn').addEventListener('click',function(){if(history.length>1){history.back()}else{location.href='https://tt-sensei.github.io/learning-portal/'}});</script>
 </body>
 </html>
