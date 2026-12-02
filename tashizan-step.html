@@ -7,7 +7,7 @@ body.bw .sheet{filter:grayscale(1)}
 .toolbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid #cfd9e2;padding:8px 14px;box-shadow:0 2px 8px rgba(30,50,70,.1)}
 .trow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:3px 0}
 .tt{font-size:15px;font-weight:700;margin-right:auto}.tt span{font-size:12px;color:var(--sub);font-weight:400;margin-left:6px}
-.toolbar button{font:700 14px inherit;font-family:inherit;padding:7px 16px;border-radius:999px;border:2px solid #2f6da3;background:#2f6da3;color:#fff;cursor:pointer}
+.toolbar button{font-size:14px;font-weight:700;font-family:inherit;padding:7px 16px;border-radius:999px;border:2px solid #2f6da3;background:#2f6da3;color:#fff;cursor:pointer}
 .toolbar button.sub{background:#fff;color:#2f6da3}
 .toolbar b{font-size:16px;margin:0 3px}
 .hint{font-size:11.5px;color:var(--sub)}
@@ -82,8 +82,8 @@ h2.sec rt{color:#fff;opacity:.9}
 .tight .lines{margin-top:6px}
 .tight .hs{flex:0 0 40mm;min-height:25mm}
 @page{size:A4 portrait;margin:0}
-@media print{body{background:#fff}.toolbar{display:none}.sheet{margin:0;box-shadow:none;page-break-after:always;outline:none!important;border-top:7mm solid #444}.sheet:last-of-type{page-break-after:auto}
-body.print-one .sheet{display:none}body.print-one .sheet.selected{display:flex;page-break-after:auto}
+@media print{body{background:#fff}.toolbar{display:none}.sheet{margin:0;box-shadow:none;outline:none!important;border-top:7mm solid #444}.fitwrap{page-break-after:always}.fitwrap:last-of-type{page-break-after:auto}
+body.print-one .fitwrap{display:none}body.print-one .fitwrap.selwrap{display:block;page-break-after:auto}body.print-one .sheet{display:none}body.print-one .sheet.selected{display:flex}
 .badge{background:#fff;color:#222;border:3px solid #222}.badge rt{color:#222}
 .kicker,.grade,.nm{color:#222}
 .grade{background:#fff;border-color:#666}
@@ -110,7 +110,7 @@ body{padding-right:248px}
 }
 .view-btn.on{background:#2f6da3!important;color:#fff!important}
 body.view-grid .fitwrap{display:inline-block;vertical-align:top;margin:8px}
-@media print{.fitwrap{display:block!important}}
+@media print{body:not(.print-one) .fitwrap{display:block!important}}
 @media print{.fitwrap{width:auto!important;height:auto!important;margin:0!important}.fitwrap .sheet{position:static!important;transform:none!important}}</style></head><body>
 <div class="toolbar"><div class="trow navrow"><button class="sub" id="backBtn" type="button">← もどる</button><button class="sub" id="homeBtn" type="button">ホーム</button></div><div class="trow"><p class="tt">たし<ruby>算<rt>ざん</rt></ruby>ステップ <span><ruby>全<rt>ぜん</rt></ruby>10<ruby>枚<rt>まい</rt></ruby></span></p>
 <button class="sub" id="ansBtn" type="button"><ruby>答<rt>こた</rt></ruby>えを <ruby>表示<rt>ひょうじ</rt></ruby>／かくす</button><button class="sub" id="bwBtn" type="button"><ruby>白<rt>しろ</rt></ruby><ruby>黒<rt>くろ</rt></ruby>チェック</button></div>
@@ -171,7 +171,7 @@ body.view-grid .fitwrap{display:inline-block;vertical-align:top;margin:8px}
 <div class="foot"><div class="check"><span><span class="box"></span>できた</span><span><span class="box"></span>やり<ruby>方<rt>かた</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んで<ruby>解<rt>と</rt></ruby>けた</span><span><span class="box"></span>つぎのたし<ruby>算<rt>ざん</rt></ruby>もがんばる</span></div><div class="pg"><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>たし<ruby>算<rt>ざん</rt></ruby>ステップ 10 ／ TT-sensei</div></div></section>
 <script>var cur=1,sheets=[].slice.call(document.querySelectorAll('.sheet')),chips=[].slice.call(document.querySelectorAll('.chip')),wraps=[];
 sheets.forEach(function(s){var d=document.createElement('div');d.className='fitwrap';s.parentNode.insertBefore(d,s);d.appendChild(s);wraps.push(d)});
-function fit(){var wide=window.innerWidth>=1000,availW=document.documentElement.clientWidth-(wide?248:0)-28,availH=window.innerHeight-28;
+function fit(){var wide=window.innerWidth>=1000,tb=document.querySelector('.toolbar'),availW=document.documentElement.clientWidth-(wide?248:0)-28,availH=window.innerHeight-28-(wide||!tb?0:tb.offsetHeight);
  sheets.forEach(function(s,i){var w=s.offsetWidth,h=s.offsetHeight,sc=viewScale(w,h,availW,availH),wrap=wraps[i];
   wrap.style.width=(w*sc)+'px';wrap.style.height=(h*sc)+'px';
   if(Math.abs(sc-1)>=0.001){s.style.transform='scale('+sc+')';s.style.position='absolute';s.style.top='0';s.style.left='0'}
@@ -194,8 +194,8 @@ document.getElementById('homeBtn').addEventListener('click',function(){location.
 document.getElementById('ansBtn').addEventListener('click',function(){document.body.classList.toggle('show-ans')});
 document.getElementById('bwBtn').addEventListener('click',function(){document.body.classList.toggle('bw')});
 document.getElementById('printAll').addEventListener('click',function(){window.print()});
-document.getElementById('printOne').addEventListener('click',function(){sheets.forEach(function(s){s.classList.remove('selected')});sheets[cur-1].classList.add('selected');document.body.classList.add('print-one');window.print()});
-window.addEventListener('afterprint',function(){document.body.classList.remove('print-one');sheets.forEach(function(s){s.classList.remove('selected')})});
+document.getElementById('printOne').addEventListener('click',function(){sheets.forEach(function(s){s.classList.remove('selected');if(s.parentElement)s.parentElement.classList.remove('selwrap')});sheets[cur-1].classList.add('selected');if(sheets[cur-1].parentElement)sheets[cur-1].parentElement.classList.add('selwrap');document.body.classList.add('print-one');window.print()});
+window.addEventListener('afterprint',function(){document.body.classList.remove('print-one');sheets.forEach(function(s){s.classList.remove('selected');if(s.parentElement)s.parentElement.classList.remove('selwrap')})});
 document.querySelectorAll('.view-btn').forEach(function(b){b.addEventListener('click',function(){vmode=b.dataset.view;vmanual=null;vsave();fit()})});
 document.querySelectorAll('.zoom-btn').forEach(function(b){b.addEventListener('click',function(){var base=(vmanual!==null)?vmanual:curScale;vmanual=Math.round((base+(b.dataset.zoom==='in'?0.1:-0.1))*10)/10;if(vmanual<0.3)vmanual=0.3;if(vmanual>2)vmanual=2;vsave();fit()})});
 document.getElementById('zoomLabel').addEventListener('click',function(){vmanual=null;vsave();fit()});
