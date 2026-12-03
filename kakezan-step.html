@@ -43,7 +43,7 @@ h2.sec rt{color:#fff;opacity:.9}
 .q{display:flex;align-items:center;gap:8px;font-size:20pt;font-weight:600;border-bottom:1px dotted var(--cb);padding-bottom:3px}
 .q .no,.hissan .no,.wn{display:inline-flex;align-items:center;justify-content:center;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--cl);border:1.5px solid var(--c);color:var(--c);font-size:10.5pt;font-weight:800;flex:0 0 auto}
 .q .ans{display:inline-block;min-width:20mm;height:11mm;border:2px solid var(--c);border-radius:8px;background:#fff;text-align:center;line-height:10mm;color:#c0392b;font-size:19pt}
-.q .ans.tans{font-size:13.5pt;height:9.5mm;line-height:8.6mm}
+.q .ans.tans{font-size:12.5pt;height:auto;min-height:9.5mm;line-height:1.3;padding:1.2mm 1mm}
 .ansval{visibility:hidden}body.show-ans .ansval{visibility:visible}
 .hgrid{display:grid;gap:9px}.hgrid.h4{grid-template-columns:repeat(4,1fr)}.hgrid.h3{grid-template-columns:repeat(3,1fr)}
 .hissan{border:1.8px solid var(--cb);border-radius:10px;background:var(--cl);padding:6px 4px 5px;text-align:center}
@@ -198,7 +198,7 @@ chips.forEach(function(c){c.addEventListener('click',function(){sel(+c.dataset.n
 var tm;window.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){var h=headOff()+12,best=1,bd=1e9;sheets.forEach(function(s,i){var d=Math.abs(s.getBoundingClientRect().top-h);if(d<bd){bd=d;best=i+1}});if(best!==cur)sel(best,false)},120)});
 document.getElementById('backBtn').addEventListener('click',function(){if(history.length>1){history.back()}else{location.href='index.html'}});
 document.getElementById('homeBtn').addEventListener('click',function(){location.href='index.html'});
-document.getElementById('ansBtn').addEventListener('click',function(){document.body.classList.toggle('show-ans')});
+var ab=document.getElementById('ansBtn');if(ab)ab.addEventListener('click',function(){document.body.classList.toggle('show-ans')});
 document.getElementById('bwBtn').addEventListener('click',function(){document.body.classList.toggle('bw')});
 document.getElementById('printAll').addEventListener('click',function(){window.print()});
 document.getElementById('printOne').addEventListener('click',function(){sheets.forEach(function(s){s.classList.remove('selected');if(s.parentElement)s.parentElement.classList.remove('selwrap')});sheets[cur-1].classList.add('selected');if(sheets[cur-1].parentElement)sheets[cur-1].parentElement.classList.add('selwrap');document.body.classList.add('print-one');window.print()});

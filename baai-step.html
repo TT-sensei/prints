@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><ruby>場合<rt>ばあい</rt></ruby>の<ruby>数<rt>かず</rt></ruby>ステップ 全6枚</title><style>*{box-sizing:border-box;margin:0;padding:0}
+<title>場合の数ステップ 全6枚</title><style>*{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#22303d;--sub:#52616e}
 body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif;background:#e6ebf0;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body.bw .sheet{filter:grayscale(1)}
@@ -173,7 +173,7 @@ chips.forEach(function(c){c.addEventListener('click',function(){sel(+c.dataset.n
 var tm;window.addEventListener('scroll',function(){clearTimeout(tm);tm=setTimeout(function(){var h=headOff()+12,best=1,bd=1e9;sheets.forEach(function(s,i){var d=Math.abs(s.getBoundingClientRect().top-h);if(d<bd){bd=d;best=i+1}});if(best!==cur)sel(best,false)},120)});
 document.getElementById('backBtn').addEventListener('click',function(){if(history.length>1){history.back()}else{location.href='index.html'}});
 document.getElementById('homeBtn').addEventListener('click',function(){location.href='index.html'});
-document.getElementById('ansBtn').addEventListener('click',function(){document.body.classList.toggle('show-ans')});
+var ab=document.getElementById('ansBtn');if(ab)ab.addEventListener('click',function(){document.body.classList.toggle('show-ans')});
 document.getElementById('bwBtn').addEventListener('click',function(){document.body.classList.toggle('bw')});
 document.getElementById('printAll').addEventListener('click',function(){window.print()});
 document.getElementById('printOne').addEventListener('click',function(){sheets.forEach(function(s){s.classList.remove('selected');if(s.parentElement)s.parentElement.classList.remove('selwrap')});sheets[cur-1].classList.add('selected');if(sheets[cur-1].parentElement)sheets[cur-1].parentElement.classList.add('selwrap');document.body.classList.add('print-one');window.print()});
