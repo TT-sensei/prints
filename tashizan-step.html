@@ -206,9 +206,10 @@ document.querySelectorAll('.view-btn').forEach(function(b){b.addEventListener('c
 document.querySelectorAll('.zoom-btn').forEach(function(b){b.addEventListener('click',function(){var base=(vmanual!==null)?vmanual:curScale;vmanual=Math.round((base+(b.dataset.zoom==='in'?0.1:-0.1))*10)/10;if(vmanual<0.3)vmanual=0.3;if(vmanual>2)vmanual=2;vsave();fit()})});
 document.getElementById('zoomLabel').addEventListener('click',function(){vmanual=null;vsave();fit()});
 function fitTitles(){document.querySelectorAll('.sheet h1').forEach(function(h){if(!h.clientWidth)return;var base=parseFloat(h.dataset.base);if(!base){base=parseFloat(getComputedStyle(h).fontSize);h.dataset.base=base}h.style.fontSize=base+'px';var s=base;while(h.scrollWidth>h.clientWidth+0.5&&s>base*0.5){s-=0.5;h.style.fontSize=s+'px'}})}
+function fitBubble(){document.querySelectorAll('.sheet .bubble').forEach(function(bub){var b=bub.querySelector('b'),sm=bub.querySelector('small');if(!b)return;var bb=parseFloat(bub.dataset.bb),sb=parseFloat(bub.dataset.sb);if(!bb){bb=parseFloat(getComputedStyle(b).fontSize);bub.dataset.bb=bb;sb=sm?parseFloat(getComputedStyle(sm).fontSize):0;bub.dataset.sb=sb}b.style.fontSize=bb+'px';if(sm)sm.style.fontSize=sb+'px';var cs=getComputedStyle(bub);var pad=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);var blh=parseFloat(getComputedStyle(b).lineHeight)||bb*1.45;var cap=pad+4+blh*2;if(sm){var slh=parseFloat(getComputedStyle(sm).lineHeight)||sb*1.5;cap+=slh*2+2}var s=1;while(bub.offsetHeight>cap+1&&s>0.7){s-=0.05;b.style.fontSize=(bb*s)+'px';if(sm)sm.style.fontSize=(sb*s)+'px'}})}
 function autoFit(){sheets.forEach(function(s){var foot=null,i;for(i=0;i<s.children.length;i++){if(s.children[i].classList.contains('foot'))foot=s.children[i]}if(!foot)return;function clr(){var mx=0;for(var j=0;j<s.children.length;j++){var e=s.children[j];if(e===foot)continue;var b=e.offsetTop+e.offsetHeight;if(b>mx)mx=b}return foot.offsetTop-mx}s.classList.remove('af1');s.classList.remove('af2');s.classList.remove('af3');s.classList.remove('af4');var c=clr(),lvl=0;while(c<30&&lvl<4){lvl++;s.classList.add('af'+lvl);c=clr()}})}
-window.addEventListener('load',function(){autoFit();fitTitles();fit()});
-window.addEventListener('beforeprint',function(){autoFit();fitTitles()});
+window.addEventListener('load',function(){fitBubble();fitBubble();autoFit();fitTitles();fit()});
+window.addEventListener('beforeprint',function(){fitBubble();autoFit();fitTitles()});
 autoFit();
 sel(1,false);
 </script></body></html>
