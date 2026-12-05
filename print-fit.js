@@ -23,11 +23,12 @@
     var available=footer.offsetTop-content.offsetTop-8;
     if(available<=0) return;
     var natural=content.getBoundingClientRect().height;
-    if(natural>available){
+    var keepWritingSpace=sheet.classList.contains('fit-writing');
+    if(!keepWritingSpace && natural>available){
       content.classList.add('fit-compact');
       natural=content.getBoundingClientRect().height;
     }
-    if(natural>available){
+    if(!keepWritingSpace && natural>available){
       content.classList.add('fit-dense');
       natural=content.getBoundingClientRect().height;
     }
