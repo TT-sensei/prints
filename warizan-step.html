@@ -202,4 +202,27 @@ window.addEventListener('beforeprint',function(){fitAll();fitTitles()});
 fitAll();fitTitles();
 sel(1,false);
 </script>  <script src="print-fit.js?v=20261205" defer></script>
+
+<script>
+/* 印刷は完成版PDFを開く（問題／答え表示中はこたえPDF） */
+(function(){
+  var base = location.pathname.split('/').pop().replace(/\.html$/, '');
+  function nn(n){ return (n < 10 ? '0' : '') + n; }
+  function ansMode(){ return document.body.classList.contains('show-ans'); }
+  function rebind(id, fn){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var c = el.cloneNode(true);
+    el.parentNode.replaceChild(c, el);
+    c.addEventListener('click', fn);
+  }
+  rebind('printOne', function(){
+    var n = (typeof cur === 'number') ? cur : 1;
+    window.open('pdf/' + base + '/' + nn(n) + (ansMode() ? '-ans.pdf' : '.pdf'), '_blank');
+  });
+  rebind('printAll', function(){
+    window.open('pdf/' + base + '/' + (ansMode() ? 'all-ans.pdf' : 'all.pdf'), '_blank');
+  });
+})();
+</script>
 </body></html>

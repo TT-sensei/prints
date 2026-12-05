@@ -88,3 +88,11 @@
   body.print-one .sheet{display:none!important}
   body.print-one .sheet.selected{display:flex!important}
 }
+
+/* Screen preview only: let the sheet grow with its content and let the
+   footer flow after it, so nothing overlaps on any device or font.
+   Printing uses the pre-generated PDFs, not the browser print path. */
+@media screen{
+  .sheet{height:auto!important;min-height:297mm;overflow:visible!important}
+  .sheet .foot{position:static!important;margin-top:auto}
+}
