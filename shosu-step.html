@@ -230,8 +230,11 @@ body.bw .longcalc{border-color:#888}body.bw .lc-no{background:#fff;color:#222;bo
    result=Number(result.toFixed(6)).toString();
    var lines=[];
    if(sign==='＋'||sign==='+'||sign==='−'||sign==='－'){
-    var width=Math.max(a.length,b.length,result.length);
-    lines=[a.padStart(width),sign+b.padStart(width-1),'─'.repeat(width),result.padStart(width)];
+    var places=Math.max((a.split('.')[1]||'').length,(b.split('.')[1]||'').length);
+    function alignDecimal(v){var z=v.split('.');return z[0]+(places?'.'+(z[1]||'').padEnd(places,'0'):'');}
+    var aa=alignDecimal(a), bb=alignDecimal(b);
+    var width=Math.max(aa.length,bb.length+1,result.length);
+    lines=[aa.padStart(width),sign+bb.padStart(width-1),'─'.repeat(width),result.padStart(width)];
    }else if(sign==='×'){
     var width2=Math.max(a.length,b.length,result.length+((a.indexOf('.')>=0||b.indexOf('.')>=0)?1:0));
     lines=[a.padStart(width2),'×'+b.padStart(width2-1),'─'.repeat(width2),result.padStart(width2)];
