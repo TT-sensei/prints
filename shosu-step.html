@@ -209,11 +209,11 @@ body.bw .longcalc{border-color:#888}body.bw .lc-no{background:#fff;color:#222;bo
 /* 筆算欄は演習時は空欄、答え表示時は筆算例を重ねて表示 */
 (function(){
  document.querySelectorAll('.longcalc').forEach(function(card){
-  var ex=card.querySelector('.lc-ex').textContent.replace(/＝/g,'=').replace(/\\s/g,'');
+  var ex=card.querySelector('.lc-ex').textContent.replace(/＝/g,'=').replace(/\s/g,'');
   var grid=card.querySelector('.work-grid');
   var op=ex.indexOf('÷')>=0?'div':(ex.indexOf('×')>=0?'mul':'add');
   var cols=op==='div'?6:5, rows=op==='div'?5:(op==='mul'?5:4);
-  if(op==='mul' && /×\\d{2}/.test(ex)) rows=6;
+  if(op==='mul' && /×\d{2}/.test(ex)) rows=6;
   grid.style.setProperty('--cols',cols);
   grid.style.setProperty('--rows',rows);
   grid.innerHTML='';
@@ -238,9 +238,9 @@ body.bw .longcalc{border-color:#888}body.bw .lc-no{background:#fff;color:#222;bo
    }else{
     var factor=Math.pow(10,(b.split('.')[1]||'').length);
     var dividend=(x*factor).toString(), divisor=(y*factor).toString();
-    lines=[dividend+' ÷ '+divisor,'= '+result];
+    lines=[dividend,'÷ '+divisor,'= '+result];
    }
-   answer.textContent=lines.join('\\n');
+   answer.textContent=lines.join('\n');
   }
   grid.appendChild(answer);
  });
