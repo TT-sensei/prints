@@ -11,6 +11,7 @@
   width:100%;
   min-height:0;
 }
+.sheet>.sheet-content{flex:0 0 auto}
 .sheet-content>*{flex:0 0 auto;min-width:0}
 
 /* Readable but compact worksheet typography */
